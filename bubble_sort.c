@@ -3,44 +3,49 @@
 #include <assert.h>
 #include <stdio.h>
 
-int	*bubble_sort(int *arr, ssize_t size)
+void	bubble_sort(int *arr, ssize_t size)
 {
 	int	i;
 	int	j;
 	int	temp;
+	int	swapped;
 
 	i = 0;
 	j = 0;
 	while (i < size - 1)
 	{
+		swapped = 0;
 		while (j < size - 1 - i)
 		{
-			if (arr[i] > arr[i + 1])
+			if (arr[j] > arr[j + 1])
 			{
-				temp = arr[i];
-				arr[i] = arr[i + 1];
-				arr[i + 1] = temp;
+				temp = arr[j];
+				arr[j] = arr[j + 1];
+				arr[j + 1] = temp;
+				swapped = 1;
 			}
 			j++;
 		}
+		if (!swapped)
+			break;	
+		j = 0;
 		i++;
 	}
-	return (arr);
+	return ;
 }
 
 int	main(void)
 {
 	ssize_t		i;
 	ssize_t		size;
-	static int	arr[] = {0, 10, 7, 20, 2, 1, 23, 9, 17, 18};
-	int			*sorted;
+	static int	arr[] = {0, 1, 3, 4, 5, 7, 6, 8, 9, 10};
 
 	i = 0;
 	size = sizeof(arr) / sizeof(arr[0]);
-	sorted = bubble_sort(arr, size);
-	while (i < size - 1)
+	bubble_sort(arr, size);
+	while (i < size)
 	{
-		printf("%i ", sorted[i]);
+		printf("%i ", arr[i]);
 		i++;
 	}
 	return (0);
